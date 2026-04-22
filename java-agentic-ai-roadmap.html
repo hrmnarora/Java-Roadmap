@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Java → Agentic AI Developer Roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Outfit:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07090f;
+    --bg2: #0d1118;
+    --bg3: #111827;
+    --teal: #00d4aa;
+    --teal2: #00b891;
+    --amber: #f59e0b;
+    --purple: #a78bfa;
+    --coral: #fb7185;
+    --blue: #60a5fa;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(0,212,170,0.2);
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --text3: #64748b;
+    --font-head: 'Unbounded', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+    --font-mono: 'Space Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── SCROLLBAR ─────────────────────────────── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 10px; }
+
+  /* ── NAV ────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(7,9,15,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 62px;
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-size: 13px; font-weight: 700;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    font-size: 13px; color: var(--text2); text-decoration: none;
+    font-weight: 500; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-badge {
+    background: var(--teal); color: var(--bg);
+    font-size: 11px; font-weight: 700;
+    padding: 5px 14px; border-radius: 20px;
+    font-family: var(--font-head);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── HERO ───────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,170,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,170,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow {
+    position: absolute; top: 30%; left: 50%; transform: translate(-50%,-50%);
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,212,170,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-glow2 {
+    position: absolute; top: 60%; right: 10%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(167,139,250,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.25);
+    border-radius: 30px;
+    padding: 6px 16px;
+    font-size: 12px; font-weight: 600; color: var(--teal);
+    letter-spacing: 0.08em; text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-eyebrow-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal);
+    animation: pulse 1.5s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: var(--font-head);
+    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero h1 .line1 { display: block; color: var(--text); }
+  .hero h1 .line2 { display: block; color: var(--teal); }
+  .hero h1 .line3 {
+    display: block; color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255,255,255,0.25);
+  }
+
+  .hero-desc {
+    max-width: 600px; font-size: 17px; color: var(--text2);
+    line-height: 1.75; margin-bottom: 36px;
+    font-weight: 400;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .hero-ctas {
+    display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 60px;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--teal); color: var(--bg);
+    padding: 13px 28px; border-radius: 8px;
+    font-size: 14px; font-weight: 700;
+    text-decoration: none; font-family: var(--font-head);
+    letter-spacing: 0.04em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(0,212,170,0.25);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(0,212,170,0.4);
+  }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    padding: 13px 28px; border-radius: 8px;
+    font-size: 14px; font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--border2);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-outline:hover { background: rgba(0,212,170,0.07); border-color: var(--teal); }
+
+  .hero-stats {
+    display: flex; gap: 48px; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2rem; font-weight: 900;
+    color: var(--teal);
+  }
+  .stat-label { font-size: 12px; color: var(--text3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTION BASE ───────────────────────────── */
+  section { padding: 90px 5%; }
+  .section-label {
+    font-size: 11px; font-weight: 700; color: var(--teal);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+  }
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+    font-weight: 900;
+    line-height: 1.15;
+    margin-bottom: 16px;
+  }
+  .section-desc {
+    font-size: 16px; color: var(--text2);
+    max-width: 580px; margin-bottom: 56px;
+  }
+
+  /* ── WHY SECTION ────────────────────────────── */
+  .why-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .why-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 14px; padding: 28px 24px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .why-card:hover { border-color: rgba(0,212,170,0.3); transform: translateY(-4px); }
+  .why-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 16px;
+  }
+  .why-card h3 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .why-card p { font-size: 13.5px; color: var(--text2); line-height: 1.65; }
+
+  /* ── TIMELINE / OVERVIEW ────────────────────── */
+  .timeline-overview {
+    display: flex; gap: 0;
+    position: relative; max-width: 900px; margin: 0 auto;
+    flex-wrap: wrap;
+  }
+  .timeline-overview::before {
+    content: '';
+    position: absolute; top: 32px; left: 14%; right: 14%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--purple), var(--amber), var(--blue));
+    opacity: 0.4;
+  }
+  .tl-item {
+    flex: 1; min-width: 160px;
+    display: flex; flex-direction: column; align-items: center;
+    text-align: center; padding: 0 10px;
+  }
+  .tl-dot {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 11px; font-weight: 900;
+    margin-bottom: 16px; position: relative; z-index: 1;
+    letter-spacing: 0.05em;
+  }
+  .tl-dot-1 { background: rgba(0,212,170,0.12); border: 2px solid rgba(0,212,170,0.4); color: var(--teal); }
+  .tl-dot-2 { background: rgba(167,139,250,0.12); border: 2px solid rgba(167,139,250,0.4); color: var(--purple); }
+  .tl-dot-3 { background: rgba(245,158,11,0.12); border: 2px solid rgba(245,158,11,0.4); color: var(--amber); }
+  .tl-dot-4 { background: rgba(96,165,250,0.12); border: 2px solid rgba(96,165,250,0.4); color: var(--blue); }
+  .tl-label { font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .tl-sub { font-size: 12px; color: var(--text3); line-height: 1.5; }
+
+  /* ── PHASE SECTIONS ─────────────────────────── */
+  .phase-section { padding: 70px 5%; }
+  .phase-section:nth-child(even) { background: var(--bg2); }
+
+  .phase-header-row {
+    display: flex; align-items: flex-start; gap: 24px;
+    margin-bottom: 48px; flex-wrap: wrap;
+  }
+  .phase-num {
+    width: 72px; height: 72px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-head); font-size: 22px; font-weight: 900;
+    flex-shrink: 0;
+  }
+  .phase-num-1 { background: rgba(0,212,170,0.1); border: 1.5px solid rgba(0,212,170,0.3); color: var(--teal); }
+  .phase-num-2 { background: rgba(167,139,250,0.1); border: 1.5px solid rgba(167,139,250,0.3); color: var(--purple); }
+  .phase-num-3 { background: rgba(245,158,11,0.1); border: 1.5px solid rgba(245,158,11,0.3); color: var(--amber); }
+  .phase-num-4 { background: rgba(96,165,250,0.1); border: 1.5px solid rgba(96,165,250,0.3); color: var(--blue); }
+
+  .phase-title-block { flex: 1; min-width: 240px; }
+  .phase-tag {
+    display: inline-block; font-size: 11px; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px; border-radius: 20px; margin-bottom: 10px;
+    font-family: var(--font-mono);
+  }
+  .tag-1 { background: rgba(0,212,170,0.1); color: var(--teal); }
+  .tag-2 { background: rgba(167,139,250,0.1); color: var(--purple); }
+  .tag-3 { background: rgba(245,158,11,0.1); color: var(--amber); }
+  .tag-4 { background: rgba(96,165,250,0.1); color: var(--blue); }
+
+  .phase-title-block h2 {
+    font-family: var(--font-head);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 900; margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .phase-title-block p { font-size: 15px; color: var(--text2); }
+
+  /* Topics grid */
+  .topics-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px; margin-bottom: 40px;
+  }
+  .topic-card {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px 20px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative; overflow: hidden;
+  }
+  .topic-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+  }
+  .c1 .topic-card::before { background: var(--teal); }
+  .c2 .topic-card::before { background: var(--purple); }
+  .c3 .topic-card::before { background: var(--amber); }
+  .c4 .topic-card::before { background: var(--blue); }
+  .topic-card:hover { transform: translateY(-3px); }
+  .topic-card:hover.c1-card { border-color: rgba(0,212,170,0.35); }
+  .topic-card:hover.c2-card { border-color: rgba(167,139,250,0.35); }
+  .topic-card:hover.c3-card { border-color: rgba(245,158,11,0.35); }
+  .topic-card:hover.c4-card { border-color: rgba(96,165,250,0.35); }
+
+  .topic-icon { font-size: 24px; margin-bottom: 12px; }
+  .topic-card h3 { font-size: 14.5px; font-weight: 600; margin-bottom: 8px; }
+  .topic-card p { font-size: 13px; color: var(--text2); line-height: 1.65; }
+  .topic-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .t-tag {
+    font-size: 10.5px; padding: 2px 9px; border-radius: 20px;
+    background: rgba(255,255,255,0.05); color: var(--text3);
+    border: 1px solid var(--border); font-family: var(--font-mono);
+  }
+
+  /* Resources */
+  .resources-block {
+    background: var(--bg3); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px;
+    margin-bottom: 30px;
+  }
+  .resources-block h3 {
+    font-size: 13px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 20px;
+    color: var(--text3); font-family: var(--font-mono);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .resources-block h3::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+  .resources-list { display: flex; flex-direction: column; gap: 10px; }
+  .resource-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    background: rgba(255,255,255,0.02); border: 1px solid var(--border);
+    border-radius: 10px; padding: 14px 16px;
+    text-decoration: none; color: var(--text);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .resource-item:hover { background: rgba(255,255,255,0.05); }
+  .resource-type {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 9px; border-radius: 6px;
+    white-space: nowrap; flex-shrink: 0; margin-top: 1px;
+    font-family: var(--font-mono);
+  }
+  .rt-course { background: rgba(0,212,170,0.1); color: var(--teal); }
+  .rt-docs { background: rgba(96,165,250,0.1); color: var(--blue); }
+  .rt-video { background: rgba(251,113,133,0.1); color: var(--coral); }
+  .rt-github { background: rgba(167,139,250,0.1); color: var(--purple); }
+  .rt-article { background: rgba(245,158,11,0.1); color: var(--amber); }
+  .rt-tool { background: rgba(255,255,255,0.08); color: var(--text2); }
+
+  .resource-info { flex: 1; min-width: 0; }
+  .resource-info strong { font-size: 13.5px; font-weight: 600; display: block; margin-bottom: 3px; }
+  .resource-info span { font-size: 12px; color: var(--text3); }
+  .resource-arrow { color: var(--text3); font-size: 14px; margin-top: 2px; }
+  .resource-item:hover .resource-arrow { color: var(--teal); }
+
+  /* Milestone banner */
+  .milestone {
+    border-radius: 12px; padding: 20px 22px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .ms-1 { background: rgba(0,212,170,0.06); border: 1px solid rgba(0,212,170,0.2); }
+  .ms-2 { background: rgba(167,139,250,0.06); border: 1px solid rgba(167,139,250,0.2); }
+  .ms-3 { background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.2); }
+  .ms-4 { background: rgba(96,165,250,0.06); border: 1px solid rgba(96,165,250,0.2); }
+
+  .ms-icon { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
+  .ms-text strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .ms-text p { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* ── TECH STACK ─────────────────────────────── */
+  .stack-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+  }
+  .stack-item {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 14px;
+    text-align: center;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .stack-item:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .stack-logo { font-size: 28px; margin-bottom: 8px; display: block; }
+  .stack-name { font-size: 12px; font-weight: 600; color: var(--text2); }
+  .stack-cat { font-size: 10px; color: var(--text3); margin-top: 2px; font-family: var(--font-mono); }
+
+  /* ── CAREER PATH ────────────────────────────── */
+  .career-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .career-card {
+    background: var(--bg2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px 18px;
+    text-align: center;
+    transition: all 0.25s;
+  }
+  .career-card:hover { border-color: rgba(0,212,170,0.3); transform: translateY(-4px); }
+  .career-role { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+  .career-salary {
+    font-family: var(--font-head); font-size: 20px; font-weight: 900;
+    color: var(--teal); margin-bottom: 8px;
+  }
+  .career-desc { font-size: 12px; color: var(--text3); }
+
+  /* ── FOOTER ─────────────────────────────────── */
+  footer {
+    background: var(--bg2); border-top: 1px solid var(--border);
+    padding: 50px 5%;
+    text-align: center;
+  }
+  .footer-logo {
+    font-family: var(--font-head); font-size: 16px; font-weight: 900;
+    color: var(--teal); margin-bottom: 14px;
+  }
+  footer p { font-size: 13px; color: var(--text3); max-width: 450px; margin: 0 auto 20px; }
+  .footer-links { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  .footer-links a { font-size: 12px; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--teal); }
+
+  /* ── DIVIDER ─────────────────────────────────── */
+  .divider {
+    height: 1px; background: var(--border);
+    max-width: 1200px; margin: 0 auto;
+  }
+
+  /* ── RESP ────────────────────────────────────── */
+  @media (max-width: 700px) {
+    nav { padding: 0 4%; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 4% 60px; }
+    .hero-stats { gap: 28px; }
+    .timeline-overview::before { display: none; }
+  }
+
+  /* ── ANIMATION ON SCROLL ────────────────────── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── SVG ILLUSTRATION ───────────────────────── */
+  .hero-illustration {
+    width: 100%; max-width: 720px; margin: 50px auto 0;
+    animation: fadeUp 0.6s 0.5s ease both;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JAVA → AI DEV</div>
+  <div class="nav-links">
+    <a href="#why">Why</a>
+    <a href="#overview">Overview</a>
+    <a href="#month1">Month 1</a>
+    <a href="#month2">Month 2</a>
+    <a href="#month3">Month 3</a>
+    <a href="#month4">Month 4</a>
+    <a href="#stack">Stack</a>
+  </div>
+  <a href="#month1" class="nav-badge">START →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-eyebrow">
+    <span class="hero-eyebrow-dot"></span>
+    4-Month Learning Roadmap · Java + Agentic AI
+  </div>
+
+  <h1>
+    <span class="line1">From Java Backend Dev</span>
+    <span class="line2">to Agentic AI Engineer</span>
+    <span class="line3">The Complete Roadmap</span>
+  </h1>
+
+  <p class="hero-desc">
+    AI is not replacing Java developers — it's replacing developers who don't understand AI.
+    This roadmap turns your 4+ years of Java experience into your biggest competitive advantage.
+  </p>
+
+  <div class="hero-ctas">
+    <a href="#month1" class="btn-primary">Start Learning →</a>
+    <a href="#overview" class="btn-outline">View Overview</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Months</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">18+</div>
+      <div class="stat-label">Topics</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Resources</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Career Growth</div>
+    </div>
+  </div>
+
+  <!-- SVG illustration: roadmap arc with nodes -->
+  <div class="hero-illustration">
+    <svg viewBox="0 0 720 180" xmlns="http://www.w3.org/2000/svg" style="width:100%;opacity:0.85">
+      <defs>
+        <filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      </defs>
+      <!-- road line -->
+      <path d="M 60 90 C 160 90, 200 40, 300 90 S 460 140, 540 90 S 640 50, 680 90"
+        fill="none" stroke="rgba(0,212,170,0.15)" stroke-width="40" stroke-linecap="round"/>
+      <path d="M 60 90 C 160 90, 200 40, 300 90 S 460 140, 540 90 S 640 50, 680 90"
+        fill="none" stroke="rgba(0,212,170,0.5)" stroke-width="2"
+        stroke-dasharray="8 5" filter="url(#glow)"/>
+      <!-- Month nodes -->
+      <!-- M1 -->
+      <circle cx="140" cy="80" r="22" fill="rgba(0,212,170,0.12)" stroke="rgba(0,212,170,0.5)" stroke-width="1.5"/>
+      <text x="140" y="76" text-anchor="middle" fill="#00d4aa" font-family="Unbounded,sans-serif" font-size="8" font-weight="700">M1</text>
+      <text x="140" y="88" text-anchor="middle" fill="rgba(0,212,170,0.7)" font-size="7">LLM Basics</text>
+      <!-- M2 -->
+      <circle cx="290" cy="88" r="22" fill="rgba(167,139,250,0.12)" stroke="rgba(167,139,250,0.5)" stroke-width="1.5"/>
+      <text x="290" y="84" text-anchor="middle" fill="#a78bfa" font-family="Unbounded,sans-serif" font-size="8" font-weight="700">M2</text>
+      <text x="290" y="96" text-anchor="middle" fill="rgba(167,139,250,0.7)" font-size="7">Agents</text>
+      <!-- M3 -->
+      <circle cx="450" cy="100" r="22" fill="rgba(245,158,11,0.12)" stroke="rgba(245,158,11,0.5)" stroke-width="1.5"/>
+      <text x="450" y="96" text-anchor="middle" fill="#f59e0b" font-family="Unbounded,sans-serif" font-size="8" font-weight="700">M3</text>
+      <text x="450" y="108" text-anchor="middle" fill="rgba(245,158,11,0.7)" font-size="7">Multi-Agent</text>
+      <!-- M4 -->
+      <circle cx="610" cy="80" r="22" fill="rgba(96,165,250,0.12)" stroke="rgba(96,165,250,0.5)" stroke-width="1.5"/>
+      <text x="610" y="76" text-anchor="middle" fill="#60a5fa" font-family="Unbounded,sans-serif" font-size="8" font-weight="700">M4</text>
+      <text x="610" y="88" text-anchor="middle" fill="rgba(96,165,250,0.7)" font-size="7">Ship It</text>
+      <!-- Star at end -->
+      <circle cx="660" cy="75" r="6" fill="#f59e0b" opacity="0.8"/>
+      <text x="668" y="60" fill="rgba(245,158,11,0.8)" font-size="10">★ AI Engineer</text>
+    </svg>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY -->
+<section id="why" style="max-width:1200px;margin:0 auto;padding:90px 5%">
+  <div class="section-label reveal">01 — The Reality</div>
+  <h2 class="section-title reveal">Why Java devs MUST learn Agentic AI now</h2>
+  <p class="section-desc reveal">The shift is already happening. The question isn't if — it's whether you'll lead it or react to it.</p>
+
+  <div class="why-grid reveal">
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(0,212,170,0.1)">🤖</div>
+      <h3>AI is doing the boilerplate</h3>
+      <p>CRUD endpoints, getters/setters, unit tests — AI writes these now. Your value shifts to system design, architecture decisions, and knowing when AI output is wrong.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(167,139,250,0.1)">🏭</div>
+      <h3>MNCs are all-in on Agentic AI</h3>
+      <p>Every Fortune 500 is building AI-powered internal tools. They need Java engineers who understand LLMs, not Python ML engineers who don't know Spring Boot.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(245,158,11,0.1)">💰</div>
+      <h3>Salary gap is widening fast</h3>
+      <p>Java + AI roles command 40–80% higher salaries than pure Java roles. The skill gap is real and won't close for another 2–3 years — your window to get ahead.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(251,113,133,0.1)">⚡</div>
+      <h3>Your Java skills are a superpower</h3>
+      <p>Most AI engineers can't deploy to production. You already know Spring Boot, microservices, and concurrency. You're one layer away from being unstoppable.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(96,165,250,0.1)">🔮</div>
+      <h3>Agentic AI is the new backend</h3>
+      <p>Future apps won't just call APIs — they'll deploy fleets of AI agents. Building those agent orchestration layers is backend engineering, just with LLMs in the middle.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon" style="background:rgba(0,212,170,0.1)">🛡️</div>
+      <h3>Job security through irreplaceability</h3>
+      <p>The developers AI can't replace are the ones who understand AI — who can evaluate its output, fix its mistakes, and design systems around its limitations.</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- OVERVIEW TIMELINE -->
+<section id="overview" style="background:var(--bg2);padding:90px 5%">
+  <div style="max-width:1000px;margin:0 auto">
+    <div class="section-label reveal">02 — The Plan</div>
+    <h2 class="section-title reveal">Your 4-month transformation arc</h2>
+    <p class="section-desc reveal">One focused theme per month. Each builds on the last. By month 4 you have a production AI system in your portfolio.</p>
+
+    <div class="timeline-overview reveal" style="max-width:800px;margin:0 auto">
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-1">M1</div>
+        <div class="tl-label">Foundations</div>
+        <div class="tl-sub">LLM basics, APIs, Prompt Engineering, RAG</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-2">M2</div>
+        <div class="tl-label">Agents</div>
+        <div class="tl-sub">LangChain4j, Spring AI, Tool calling, Vectors</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-3">M3</div>
+        <div class="tl-label">Production</div>
+        <div class="tl-sub">Multi-agent, MCP, Evals, Observability</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot tl-dot-4">M4</div>
+        <div class="tl-label">Ship It</div>
+        <div class="tl-sub">Cloud deploy, CI/CD for AI, Portfolio project</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════ MONTH 1 ═══ -->
+<section id="month1" class="phase-section c1">
+  <div style="max-width:1100px;margin:0 auto">
+
+    <div class="phase-header-row reveal">
+      <div class="phase-num phase-num-1">M1</div>
+      <div class="phase-title-block">
+        <span class="phase-tag tag-1">Weeks 1–4 · Foundations</span>
+        <h2>LLM Foundations + Prompt Engineering</h2>
+        <p>Understand how LLMs actually work under the hood, so you can control them — not just use them as a black box.</p>
+      </div>
+    </div>
+
+    <div class="topics-grid reveal">
+      <div class="topic-card c1-card">
+        <div class="topic-icon">🧠</div>
+        <h3>How LLMs actually work</h3>
+        <p>Tokens, context windows, temperature, top-p sampling, embeddings. You don't need to train one — but you must understand them deeply to debug and optimize your apps.</p>
+        <div class="topic-tags">
+          <span class="t-tag">tokens</span><span class="t-tag">context</span><span class="t-tag">embeddings</span><span class="t-tag">temperature</span>
+        </div>
+      </div>
+      <div class="topic-card c1-card">
+        <div class="topic-icon">✍️</div>
+        <h3>Prompt engineering mastery</h3>
+        <p>System prompts, few-shot examples, chain-of-thought (CoT), role prompting, structured JSON output. This is your core skill — treat it like learning a new programming language.</p>
+        <div class="topic-tags">
+          <span class="t-tag">system prompt</span><span class="t-tag">few-shot</span><span class="t-tag">CoT</span><span class="t-tag">JSON mode</span>
+        </div>
+      </div>
+      <div class="topic-card c1-card">
+        <div class="topic-icon">⚡</div>
+        <h3>OpenAI + Anthropic APIs in Java</h3>
+        <p>Call LLM APIs from Java using the official SDKs. Parse responses, handle streaming, manage rate limits and token costs. Build simple CLI tools to get hands-on fast.</p>
+        <div class="topic-tags">
+          <span class="t-tag">OpenAI SDK</span><span class="t-tag">Anthropic SDK</span><span class="t-tag">streaming</span><span class="t-tag">rate limits</span>
+        </div>
+      </div>
+      <div class="topic-card c1-card">
+        <div class="topic-icon">🔍</div>
+        <h3>RAG — Retrieval-Augmented Generation</h3>
+        <p>Fetch relevant documents, inject them into the prompt context, get grounded answers. The foundation of every enterprise AI app — knowledge bases, chatbots, document Q&A.</p>
+        <div class="topic-tags">
+          <span class="t-tag">semantic search</span><span class="t-tag">chunking</span><span class="t-tag">context injection</span>
+        </div>
+      </div>
+      <div class="topic-card c1-card">
+        <div class="topic-icon">🔢</div>
+        <h3>Embeddings + similarity search</h3>
+        <p>Convert text to vectors. Calculate cosine similarity. Build your first semantic search without a vector DB — just Java arrays. Understand what "meaning" looks like numerically.</p>
+        <div class="topic-tags">
+          <span class="t-tag">vectors</span><span class="t-tag">cosine similarity</span><span class="t-tag">text-embedding-3</span>
+        </div>
+      </div>
+      <div class="topic-card c1-card">
+        <div class="topic-icon">💬</div>
+        <h3>Multi-turn conversation management</h3>
+        <p>Maintain conversation history in Java, implement sliding window memory, summarize old context automatically. Handle the stateless API with stateful UX.</p>
+        <div class="topic-tags">
+          <span class="t-tag">chat history</span><span class="t-tag">memory</span><span class="t-tag">summarization</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Resources -->
+    <div class="resources-block reveal">
+      <h3>📚 Month 1 Resources</h3>
+      <div class="resources-list">
+
+        <a href="https://www.deeplearning.ai/short-courses/chatgpt-prompt-engineering-for-developers/" target="_blank" class="resource-item">
+          <span class="resource-type rt-course">Course</span>
+          <div class="resource-info">
+            <strong>ChatGPT Prompt Engineering for Developers — DeepLearning.AI</strong>
+            <span>Free · 1hr · By OpenAI + Andrew Ng. Best starting point for prompt engineering fundamentals.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>Anthropic Prompt Engineering Guide</strong>
+            <span>Official guide with system prompts, XML structuring, chain-of-thought, and production tips.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://platform.openai.com/docs/quickstart" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>OpenAI API Quickstart</strong>
+            <span>Official developer docs. Learn the completions, embeddings, and chat API structure.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=aircAruvnKk" target="_blank" class="resource-item">
+          <span class="resource-type rt-video">Video</span>
+          <div class="resource-info">
+            <strong>But what is a neural network? — 3Blue1Brown</strong>
+            <span>YouTube · Free · Best visual explanation of how neural networks (the base of LLMs) work.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.deeplearning.ai/short-courses/building-systems-with-chatgpt/" target="_blank" class="resource-item">
+          <span class="resource-type rt-course">Course</span>
+          <div class="resource-info">
+            <strong>Building Systems with the ChatGPT API — DeepLearning.AI</strong>
+            <span>Free · Learn chaining calls, multi-step pipelines, and checking outputs.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.deeplearning.ai/short-courses/large-language-models-semantic-search/" target="_blank" class="resource-item">
+          <span class="resource-type rt-course">Course</span>
+          <div class="resource-info">
+            <strong>Large Language Models with Semantic Search — DeepLearning.AI</strong>
+            <span>Free · Embeddings, semantic search, and basic RAG with real code examples.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://github.com/openai/openai-java" target="_blank" class="resource-item">
+          <span class="resource-type rt-github">GitHub</span>
+          <div class="resource-info">
+            <strong>openai-java — Official OpenAI Java SDK</strong>
+            <span>The official Java client library. Strongly typed, async-ready. Use this instead of raw HTTP calls.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://learnprompting.org/" target="_blank" class="resource-item">
+          <span class="resource-type rt-article">Guide</span>
+          <div class="resource-info">
+            <strong>Learn Prompting — Open Source Prompt Engineering Guide</strong>
+            <span>Free · Comprehensive reference for every prompting technique. Bookmark this.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="milestone ms-1 reveal">
+      <div class="ms-icon">🎯</div>
+      <div class="ms-text">
+        <strong>Month 1 Milestone Project</strong>
+        <p>Build a Java CLI app that takes a user question, loads your local PDF/text docs, chunks and embeds them (using OpenAI's embedding API), does cosine similarity search, and answers via GPT-4 with the relevant context injected. This is a mini RAG system — your first real AI app.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════ MONTH 2 ═══ -->
+<section id="month2" class="phase-section c2" style="background:var(--bg2)">
+  <div style="max-width:1100px;margin:0 auto">
+
+    <div class="phase-header-row reveal">
+      <div class="phase-num phase-num-2">M2</div>
+      <div class="phase-title-block">
+        <span class="phase-tag tag-2">Weeks 5–8 · Agent Architecture</span>
+        <h2>Agentic AI with LangChain4j + Spring AI</h2>
+        <p>Move from "calling an API" to building autonomous agents that reason, plan, and act in multi-step loops — all in Java.</p>
+      </div>
+    </div>
+
+    <div class="topics-grid reveal">
+      <div class="topic-card c2-card">
+        <div class="topic-icon">🤖</div>
+        <h3>Agent architecture fundamentals</h3>
+        <p>ReAct pattern (Reason + Act), the agent loop, tool selection, observation parsing. How an agent decides what to do, executes it, observes the result, and plans the next step.</p>
+        <div class="topic-tags">
+          <span class="t-tag">ReAct</span><span class="t-tag">agent loop</span><span class="t-tag">planning</span><span class="t-tag">observation</span>
+        </div>
+      </div>
+      <div class="topic-card c2-card">
+        <div class="topic-icon">⛓️</div>
+        <h3>LangChain4j — deep dive</h3>
+        <p>Java-native LLM framework. AI Services (declarative interface), Chains, Memory modules, Tool annotations, built-in RAG pipeline. Works beautifully with Spring Boot.</p>
+        <div class="topic-tags">
+          <span class="t-tag">@Tool</span><span class="t-tag">AI Services</span><span class="t-tag">ChatMemory</span><span class="t-tag">EmbeddingStore</span>
+        </div>
+      </div>
+      <div class="topic-card c2-card">
+        <div class="topic-icon">🍃</div>
+        <h3>Spring AI integration</h3>
+        <p>Spring's official AI module. ChatClient, EmbeddingModel, VectorStore, ChatMemory — all as Spring Beans. If you know Spring, this will feel immediately familiar.</p>
+        <div class="topic-tags">
+          <span class="t-tag">ChatClient</span><span class="t-tag">@Autowired</span><span class="t-tag">VectorStore</span><span class="t-tag">autoconfiguration</span>
+        </div>
+      </div>
+      <div class="topic-card c2-card">
+        <div class="topic-icon">🔧</div>
+        <h3>Function / Tool calling</h3>
+        <p>Define Java methods as tools the LLM can call. The agent decides when to use them, passes arguments, and gets back results. This is the core agentic skill — master this.</p>
+        <div class="topic-tags">
+          <span class="t-tag">function calling</span><span class="t-tag">tool_choice</span><span class="t-tag">JSON schema</span>
+        </div>
+      </div>
+      <div class="topic-card c2-card">
+        <div class="topic-icon">🗃️</div>
+        <h3>Vector databases</h3>
+        <p>Pinecone, Weaviate, pgvector (PostgreSQL extension), Chroma. Store millions of embeddings, do semantic search at scale. The long-term memory layer of every AI app.</p>
+        <div class="topic-tags">
+          <span class="t-tag">pgvector</span><span class="t-tag">Pinecone</span><span class="t-tag">Weaviate</span><span class="t-tag">HNSW</span>
+        </div>
+      </div>
+      <div class="topic-card c2-card">
+        <div class="topic-icon">📊</div>
+        <h3>Structured output + data extraction</h3>
+        <p>Force the model to return JSON matching your Java POJOs using function calling or response_format. Extract structured data from emails, PDFs, and unstructured text reliably.</p>
+        <div class="topic-tags">
+          <span class="t-tag">response_format</span><span class="t-tag">Pydantic-style</span><span class="t-tag">Jackson</span>
+        </div>
+      </div>
+      <div class="topic-card c2-card">
+        <div class="topic-icon">🧩</div>
+        <h3>Advanced RAG patterns</h3>
+        <p>Hybrid search (keyword + semantic), re-ranking, HyDE (Hypothetical Document Embeddings), parent-child chunking, metadata filtering. Take RAG from prototype to production-quality.</p>
+        <div class="topic-tags">
+          <span class="t-tag">hybrid search</span><span class="t-tag">reranking</span><span class="t-tag">HyDE</span><span class="t-tag">BM25</span>
+        </div>
+      </div>
+      <div class="topic-card c2-card">
+        <div class="topic-icon">💾</div>
+        <h3>Agent memory systems</h3>
+        <p>Short-term (in-context), long-term (vector store), episodic (past conversations), semantic (facts about user). Design memory architectures that make agents actually useful over time.</p>
+        <div class="topic-tags">
+          <span class="t-tag">short-term</span><span class="t-tag">long-term</span><span class="t-tag">episodic</span><span class="t-tag">semantic</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resources-block reveal">
+      <h3>📚 Month 2 Resources</h3>
+      <div class="resources-list">
+
+        <a href="https://docs.langchain4j.dev/" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>LangChain4j Official Documentation</strong>
+            <span>Complete Java AI framework. Start with "Get Started" then "AI Services" and "Tools". The best Java LLM library.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://docs.spring.io/spring-ai/reference/" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>Spring AI Reference Documentation</strong>
+            <span>Official Spring AI docs. If you know Spring Boot, this integrates seamlessly into your existing workflow.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.deeplearning.ai/short-courses/langchain-for-llm-application-development/" target="_blank" class="resource-item">
+          <span class="resource-type rt-course">Course</span>
+          <div class="resource-info">
+            <strong>LangChain for LLM App Development — DeepLearning.AI</strong>
+            <span>Free · Python-based but concepts are identical. Great for understanding chains, agents, and memory patterns.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://docs.pinecone.io/guides/getting-started/quickstart" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>Pinecone Quickstart — Vector Database</strong>
+            <span>Free tier available. The most popular vector DB for production apps. Java SDK included.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://github.com/pgvector/pgvector" target="_blank" class="resource-item">
+          <span class="resource-type rt-github">GitHub</span>
+          <div class="resource-info">
+            <strong>pgvector — Vector similarity search for Postgres</strong>
+            <span>Use your existing PostgreSQL as a vector DB. No new infra needed. Spring Data JPA compatible.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.deeplearning.ai/short-courses/building-agentic-rag-with-llamaindex/" target="_blank" class="resource-item">
+          <span class="resource-type rt-course">Course</span>
+          <div class="resource-info">
+            <strong>Building Agentic RAG — DeepLearning.AI</strong>
+            <span>Free · Agentic RAG with routing, tool use, and multi-document agents. Advanced RAG patterns.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://github.com/langchain4j/langchain4j-examples" target="_blank" class="resource-item">
+          <span class="resource-type rt-github">GitHub</span>
+          <div class="resource-info">
+            <strong>LangChain4j Examples Repository</strong>
+            <span>50+ working code examples covering every feature. Run these locally, then modify for your own use.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://platform.openai.com/docs/guides/function-calling" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>OpenAI Function Calling Guide</strong>
+            <span>The canonical reference for tool/function calling. Understand the protocol that all agents are built on.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=sal78ACtGTc" target="_blank" class="resource-item">
+          <span class="resource-type rt-video">Video</span>
+          <div class="resource-info">
+            <strong>Building AI Apps with Spring AI — Spring I/O Talk</strong>
+            <span>YouTube · 40min · Official Spring IO conference talk on Spring AI architecture and patterns.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="milestone ms-2 reveal">
+      <div class="ms-icon">🎯</div>
+      <div class="ms-text">
+        <strong>Month 2 Milestone Project</strong>
+        <p>Build a Spring Boot REST API with a Java AI agent that can: (1) query your database using natural language, (2) call an external REST API as a tool, (3) summarize the results in a business-friendly format. The agent decides on its own which tools to use. Deploy locally with Docker Compose + pgvector.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════ MONTH 3 ═══ -->
+<section id="month3" class="phase-section c3">
+  <div style="max-width:1100px;margin:0 auto">
+
+    <div class="phase-header-row reveal">
+      <div class="phase-num phase-num-3">M3</div>
+      <div class="phase-title-block">
+        <span class="phase-tag tag-3">Weeks 9–12 · Production AI</span>
+        <h2>Multi-Agent Systems + MCP + Production Patterns</h2>
+        <p>Graduate to orchestrating fleets of agents, implementing industry standards like MCP, and building AI systems that actually work reliably in production.</p>
+      </div>
+    </div>
+
+    <div class="topics-grid reveal">
+      <div class="topic-card c3-card">
+        <div class="topic-icon">🕸️</div>
+        <h3>Multi-agent orchestration</h3>
+        <p>Orchestrator + sub-agent pattern. One planner agent breaks a complex task into sub-tasks and delegates to specialist agents. Use Java's CompletableFuture to run agents in parallel.</p>
+        <div class="topic-tags">
+          <span class="t-tag">orchestrator</span><span class="t-tag">sub-agents</span><span class="t-tag">parallelism</span><span class="t-tag">delegation</span>
+        </div>
+      </div>
+      <div class="topic-card c3-card">
+        <div class="topic-icon">🔌</div>
+        <h3>MCP — Model Context Protocol</h3>
+        <p>Anthropic's open standard for connecting AI to external tools and data sources. Build MCP servers in Java. This is the protocol your company's enterprise AI will be built on — get ahead of the curve now.</p>
+        <div class="topic-tags">
+          <span class="t-tag">MCP server</span><span class="t-tag">MCP client</span><span class="t-tag">tools</span><span class="t-tag">resources</span>
+        </div>
+      </div>
+      <div class="topic-card c3-card">
+        <div class="topic-icon">🧪</div>
+        <h3>AI evaluation (Evals)</h3>
+        <p>How do you test a non-deterministic AI system? Golden datasets, LLM-as-judge, RAGAS for RAG evaluation, behavioral testing. This is the skill most AI devs skip — and it's why their apps break in production.</p>
+        <div class="topic-tags">
+          <span class="t-tag">RAGAS</span><span class="t-tag">LLM-as-judge</span><span class="t-tag">golden set</span><span class="t-tag">hallucination</span>
+        </div>
+      </div>
+      <div class="topic-card c3-card">
+        <div class="topic-icon">📡</div>
+        <h3>Observability + LLM tracing</h3>
+        <p>Langfuse, LangSmith, or OpenTelemetry for AI. Trace every LLM call: inputs, outputs, latency, token cost, model version. You cannot debug what you cannot observe. Mandatory for any prod system.</p>
+        <div class="topic-tags">
+          <span class="t-tag">Langfuse</span><span class="t-tag">tracing</span><span class="t-tag">spans</span><span class="t-tag">token cost</span>
+        </div>
+      </div>
+      <div class="topic-card c3-card">
+        <div class="topic-icon">🛡️</div>
+        <h3>Guardrails + AI safety layers</h3>
+        <p>Input validation (detect jailbreak attempts, prompt injection), output validation (hallucination detection, PII redaction, content filtering). These are non-negotiable for enterprise AI.</p>
+        <div class="topic-tags">
+          <span class="t-tag">prompt injection</span><span class="t-tag">PII redaction</span><span class="t-tag">content filter</span>
+        </div>
+      </div>
+      <div class="topic-card c3-card">
+        <div class="topic-icon">💰</div>
+        <h3>Cost and latency optimization</h3>
+        <p>Semantic caching (cache by meaning, not exact match), intelligent model routing (use GPT-3.5 for simple queries, GPT-4 for complex), request batching. One misoptimized agent can cost $10k/month.</p>
+        <div class="topic-tags">
+          <span class="t-tag">semantic cache</span><span class="t-tag">model routing</span><span class="t-tag">batching</span>
+        </div>
+      </div>
+      <div class="topic-card c3-card">
+        <div class="topic-icon">🔄</div>
+        <h3>Workflow agents + state machines</h3>
+        <p>Long-running agents with checkpointing (resume after failure), conditional branching, human-in-the-loop interrupts. Build agents that run for minutes or hours, not just seconds.</p>
+        <div class="topic-tags">
+          <span class="t-tag">checkpointing</span><span class="t-tag">HITL</span><span class="t-tag">state machine</span>
+        </div>
+      </div>
+      <div class="topic-card c3-card">
+        <div class="topic-icon">🏗️</div>
+        <h3>Agent system design patterns</h3>
+        <p>Plan-and-execute, reflexion, MRKL, self-consistency, tree-of-thought. When to use each pattern. How to design agent architectures for reliability, not just functionality.</p>
+        <div class="topic-tags">
+          <span class="t-tag">Plan-and-Execute</span><span class="t-tag">Reflexion</span><span class="t-tag">ToT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resources-block reveal">
+      <h3>📚 Month 3 Resources</h3>
+      <div class="resources-list">
+
+        <a href="https://modelcontextprotocol.io/introduction" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>Model Context Protocol (MCP) — Official Docs</strong>
+            <span>Anthropic's MCP spec and developer guide. Learn to build MCP servers that any AI client can connect to.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.deeplearning.ai/short-courses/multi-ai-agent-systems-with-crewai/" target="_blank" class="resource-item">
+          <span class="resource-type rt-course">Course</span>
+          <div class="resource-info">
+            <strong>Multi AI Agent Systems with CrewAI — DeepLearning.AI</strong>
+            <span>Free · Concepts of multi-agent coordination, role-based agents, and agent collaboration patterns.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://langfuse.com/docs" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>Langfuse — LLM Observability Platform</strong>
+            <span>Open source. Self-host or cloud. Trace LLM calls, score outputs, track cost. Has Java SDK and Spring integration.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://docs.ragas.io/en/stable/" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>RAGAS — Evaluation Framework for RAG</strong>
+            <span>Evaluate your RAG pipeline: faithfulness, answer relevancy, context precision. Essential for production RAG.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.deeplearning.ai/short-courses/ai-agents-in-langgraph/" target="_blank" class="resource-item">
+          <span class="resource-type rt-course">Course</span>
+          <div class="resource-info">
+            <strong>AI Agents in LangGraph — DeepLearning.AI</strong>
+            <span>Free · Stateful agents with long-running workflows, persistence, and human-in-the-loop patterns. Concepts apply directly to Java.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://github.com/anthropics/anthropic-cookbook" target="_blank" class="resource-item">
+          <span class="resource-type rt-github">GitHub</span>
+          <div class="resource-info">
+            <strong>Anthropic Cookbook — Production AI Patterns</strong>
+            <span>Official code examples for tool use, multi-agent patterns, long-context handling, and more from Anthropic.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://docs.smith.langchain.com/" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>LangSmith — LLM Tracing + Evaluation</strong>
+            <span>Alternative to Langfuse. Better for teams, has dataset management and A/B testing for prompts.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://github.com/guardrails-ai/guardrails" target="_blank" class="resource-item">
+          <span class="resource-type rt-github">GitHub</span>
+          <div class="resource-info">
+            <strong>Guardrails AI — Input/Output Validation</strong>
+            <span>Framework for validating and correcting LLM outputs. Understand the patterns even if you implement in Java.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" class="resource-item">
+          <span class="resource-type rt-article">Article</span>
+          <div class="resource-info">
+            <strong>Building Effective Agents — Anthropic Research</strong>
+            <span>Must-read. Anthropic's own guide on agent architecture, when to use agents, and common failure modes.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="milestone ms-3 reveal">
+      <div class="ms-icon">🎯</div>
+      <div class="ms-text">
+        <strong>Month 3 Milestone Project</strong>
+        <p>Build a multi-agent Java system: an Orchestrator Agent that receives a GitHub PR URL, delegates to (1) a Code Analyzer Agent that calls your static analysis tools, (2) a Documentation Agent that checks against your project's standards, and (3) a Summary Agent that writes the final review. Add Langfuse tracing to see every agent's calls. Include guardrails to reject sensitive code from being sent to the LLM.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ═══════════════════════════════════════════ MONTH 4 ═══ -->
+<section id="month4" class="phase-section c4" style="background:var(--bg2)">
+  <div style="max-width:1100px;margin:0 auto">
+
+    <div class="phase-header-row reveal">
+      <div class="phase-num phase-num-4">M4</div>
+      <div class="phase-title-block">
+        <span class="phase-tag tag-4">Weeks 13–16 · Ship to Production</span>
+        <h2>Cloud Deployment + Portfolio Project + Job Readiness</h2>
+        <p>Tie everything together into a production-grade portfolio project. Deploy to cloud. Learn to interview as an AI engineer, not just a Java developer.</p>
+      </div>
+    </div>
+
+    <div class="topics-grid reveal">
+      <div class="topic-card c4-card">
+        <div class="topic-icon">☁️</div>
+        <h3>AWS Bedrock / Azure OpenAI</h3>
+        <p>Enterprise deployments use managed AI infra, not direct API calls. Learn AWS Bedrock (Anthropic Claude + AWS native) or Azure OpenAI. Connect your Java Spring Boot app to these services.</p>
+        <div class="topic-tags">
+          <span class="t-tag">Bedrock</span><span class="t-tag">Azure OpenAI</span><span class="t-tag">IAM</span><span class="t-tag">VPC endpoints</span>
+        </div>
+      </div>
+      <div class="topic-card c4-card">
+        <div class="topic-icon">🚀</div>
+        <h3>CI/CD pipelines for AI apps</h3>
+        <p>Run eval tests in CI (not just unit tests). Canary deployments for model version upgrades. Feature flags for new prompts. Blue-green deployments with automatic rollback if eval scores drop.</p>
+        <div class="topic-tags">
+          <span class="t-tag">GitHub Actions</span><span class="t-tag">eval in CI</span><span class="t-tag">canary deploy</span>
+        </div>
+      </div>
+      <div class="topic-card c4-card">
+        <div class="topic-icon">🐳</div>
+        <h3>Containerize and deploy your agent</h3>
+        <p>Dockerize your Spring Boot AI app. Deploy to Kubernetes (EKS/AKS/GKE) or ECS. Handle the stateless container challenge for stateful agents using Redis or DynamoDB for session state.</p>
+        <div class="topic-tags">
+          <span class="t-tag">Docker</span><span class="t-tag">Kubernetes</span><span class="t-tag">EKS</span><span class="t-tag">Redis</span>
+        </div>
+      </div>
+      <div class="topic-card c4-card">
+        <div class="topic-icon">🔐</div>
+        <h3>Security for AI applications</h3>
+        <p>API key management (AWS Secrets Manager, not hardcoded), prompt injection prevention at the infra level, data residency compliance (don't send PII to US-based APIs if GDPR applies), audit logging.</p>
+        <div class="topic-tags">
+          <span class="t-tag">Secrets Manager</span><span class="t-tag">GDPR</span><span class="t-tag">audit log</span>
+        </div>
+      </div>
+      <div class="topic-card c4-card">
+        <div class="topic-icon">📐</div>
+        <h3>AI system architecture interviews</h3>
+        <p>"Design a customer support agent for 10M users", "How would you add AI to a Java monolith?", "Walk me through your RAG system design". Practice these on a whiteboard — they're the new system design round.</p>
+        <div class="topic-tags">
+          <span class="t-tag">whiteboard</span><span class="t-tag">system design</span><span class="t-tag">trade-offs</span>
+        </div>
+      </div>
+      <div class="topic-card c4-card">
+        <div class="topic-icon">📁</div>
+        <h3>Build your portfolio project</h3>
+        <p>One real, complete, deployed AI app. Well-documented GitHub README with architecture diagram, tech choices, challenges faced. This is what gets you the interview — not just having the skills, but proving them.</p>
+        <div class="topic-tags">
+          <span class="t-tag">GitHub</span><span class="t-tag">README</span><span class="t-tag">architecture</span><span class="t-tag">demo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="resources-block reveal">
+      <h3>📚 Month 4 Resources</h3>
+      <div class="resources-list">
+
+        <a href="https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started.html" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>AWS Bedrock — Getting Started</strong>
+            <span>Official AWS guide. Claude 3, Titan, Llama 2 all available. Free tier gives you enough to build and test.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://learn.microsoft.com/en-us/azure/ai-services/openai/quickstart?pivots=programming-language-java" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>Azure OpenAI Service — Java Quickstart</strong>
+            <span>Official Microsoft guide specifically for Java. If your company uses Azure, this is the path.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://github.com/features/actions" target="_blank" class="resource-item">
+          <span class="resource-type rt-tool">Tool</span>
+          <div class="resource-info">
+            <strong>GitHub Actions — CI/CD for your AI project</strong>
+            <span>Free for public repos. Set up eval tests that run on every PR. Fail the pipeline if AI quality drops.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.deeplearning.ai/short-courses/llmops/" target="_blank" class="resource-item">
+          <span class="resource-type rt-course">Course</span>
+          <div class="resource-info">
+            <strong>LLMOps — DeepLearning.AI</strong>
+            <span>Free · Versioning prompts, deploying LLM pipelines, monitoring, and managing the full lifecycle of AI apps.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://www.youtube.com/watch?v=bNqJcaGSPL4" target="_blank" class="resource-item">
+          <span class="resource-type rt-video">Video</span>
+          <div class="resource-info">
+            <strong>AI Engineer Interview Prep — System Design for AI</strong>
+            <span>YouTube · Walkthrough of common AI system design questions asked in FAANG and MNC interviews.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://kubernetes.io/docs/tutorials/kubernetes-basics/" target="_blank" class="resource-item">
+          <span class="resource-type rt-docs">Docs</span>
+          <div class="resource-info">
+            <strong>Kubernetes Basics — Official Tutorial</strong>
+            <span>If you haven't deployed to K8s before, this interactive tutorial covers all the basics you need.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://roadmap.sh/ai-engineer" target="_blank" class="resource-item">
+          <span class="resource-type rt-article">Guide</span>
+          <div class="resource-info">
+            <strong>AI Engineer Roadmap — roadmap.sh</strong>
+            <span>Community-curated roadmap for AI engineers. Cross-reference with this guide and fill any gaps.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+        <a href="https://github.com/eugeneyan/applied-ml" target="_blank" class="resource-item">
+          <span class="resource-type rt-github">GitHub</span>
+          <div class="resource-info">
+            <strong>Applied ML — Real-world ML/AI Case Studies</strong>
+            <span>Curated papers and blog posts from Airbnb, Netflix, Uber on how they actually deploy AI in production.</span>
+          </div>
+          <span class="resource-arrow">↗</span>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="milestone ms-4 reveal">
+      <div class="ms-icon">🎯</div>
+      <div class="ms-text">
+        <strong>Month 4 Capstone Project (Portfolio-Ready)</strong>
+        <p>Ship a complete production AI app. Recommended: an "Intelligent Support Ticket Triage" system — Spring Boot app where an AI agent reads incoming support tickets, classifies by severity/category, enriches with relevant docs from a RAG pipeline, auto-drafts a response, and routes complex issues to human agents. Deploy to AWS with Bedrock. Add Langfuse observability. Write a proper README with architecture diagram. This is what you demo in interviews.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TECH STACK -->
+<section id="stack" style="padding:90px 5%;max-width:1200px;margin:0 auto">
+  <div class="section-label reveal">05 — Your New Toolkit</div>
+  <h2 class="section-title reveal">Complete Java + AI tech stack</h2>
+  <p class="section-desc reveal">Every tool you'll need to go from Java backend dev to AI Engineer.</p>
+
+  <div class="stack-grid reveal">
+    <div class="stack-item"><span class="stack-logo">☕</span><div class="stack-name">Java 21</div><div class="stack-cat">Language</div></div>
+    <div class="stack-item"><span class="stack-logo">🍃</span><div class="stack-name">Spring Boot 3</div><div class="stack-cat">Framework</div></div>
+    <div class="stack-item"><span class="stack-logo">⛓️</span><div class="stack-name">LangChain4j</div><div class="stack-cat">AI Framework</div></div>
+    <div class="stack-item"><span class="stack-logo">🌱</span><div class="stack-name">Spring AI</div><div class="stack-cat">AI Integration</div></div>
+    <div class="stack-item"><span class="stack-logo">🤖</span><div class="stack-name">OpenAI API</div><div class="stack-cat">LLM Provider</div></div>
+    <div class="stack-item"><span class="stack-logo">🧠</span><div class="stack-name">Anthropic API</div><div class="stack-cat">LLM Provider</div></div>
+    <div class="stack-item"><span class="stack-logo">☁️</span><div class="stack-name">AWS Bedrock</div><div class="stack-cat">Cloud AI</div></div>
+    <div class="stack-item"><span class="stack-logo">📦</span><div class="stack-name">pgvector</div><div class="stack-cat">Vector DB</div></div>
+    <div class="stack-item"><span class="stack-logo">🌲</span><div class="stack-name">Pinecone</div><div class="stack-cat">Vector DB</div></div>
+    <div class="stack-item"><span class="stack-logo">📊</span><div class="stack-name">Langfuse</div><div class="stack-cat">Observability</div></div>
+    <div class="stack-item"><span class="stack-logo">🔌</span><div class="stack-name">MCP Protocol</div><div class="stack-cat">Standard</div></div>
+    <div class="stack-item"><span class="stack-logo">🐳</span><div class="stack-name">Docker + K8s</div><div class="stack-cat">Deployment</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAREER PATHS -->
+<section style="background:var(--bg2);padding:90px 5%">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="section-label reveal">06 — Where This Takes You</div>
+    <h2 class="section-title reveal">Career paths after this roadmap</h2>
+    <p class="section-desc reveal">These are real roles being hired for right now, specifically looking for Java + AI background.</p>
+
+    <div class="career-grid reveal">
+      <div class="career-card">
+        <div style="font-size:28px;margin-bottom:12px">🏗️</div>
+        <div class="career-role">AI Platform Engineer</div>
+        <div class="career-salary">₹40–70 LPA</div>
+        <div class="career-desc">Build internal AI infrastructure, agent frameworks, and tooling for other dev teams. Needs strong Java + MCP + K8s.</div>
+      </div>
+      <div class="career-card">
+        <div style="font-size:28px;margin-bottom:12px">🤖</div>
+        <div class="career-role">AI Backend Engineer</div>
+        <div class="career-salary">₹35–60 LPA</div>
+        <div class="career-desc">Build the backend services powering AI products. Spring Boot + LangChain4j + vector DBs. Most in-demand right now.</div>
+      </div>
+      <div class="career-card">
+        <div style="font-size:28px;margin-bottom:12px">🔬</div>
+        <div class="career-role">LLM Ops / AI Ops Engineer</div>
+        <div class="career-salary">₹35–55 LPA</div>
+        <div class="career-desc">Monitor, evaluate, and optimize production AI systems. Evals, tracing, cost optimization. Langfuse + RAGAS + CI/CD.</div>
+      </div>
+      <div class="career-card">
+        <div style="font-size:28px;margin-bottom:12px">🌐</div>
+        <div class="career-role">Solutions Architect – AI</div>
+        <div class="career-salary">₹50–90 LPA</div>
+        <div class="career-desc">Design enterprise AI architectures for clients. Needs Java + all 4 months of this roadmap + business communication.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CLOSING -->
+<section style="padding:90px 5%;max-width:800px;margin:0 auto;text-align:center">
+  <div class="section-label reveal" style="justify-content:center;display:flex">07 — Final Word</div>
+  <h2 class="section-title reveal" style="font-size:clamp(1.8rem,4vw,3rem)">
+    Your Java experience is not baggage.<br>
+    <span style="color:var(--teal)">It's your unfair advantage.</span>
+  </h2>
+  <p style="font-size:16px;color:var(--text2);margin-bottom:40px;reveal" class="reveal">
+    Most AI engineers come from Python data science backgrounds. They can build models but struggle with production systems — distributed architecture, fault tolerance, transactional integrity, enterprise integration. You already have all of that. This roadmap just adds the AI layer. In 4 months, you will be one of the rarest profiles in the market: a battle-hardened Java engineer who can build, deploy, and maintain production AI systems. Go build.
+  </p>
+  <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap" class="reveal">
+    <a href="#month1" class="btn-primary">Begin Month 1 →</a>
+    <a href="https://docs.langchain4j.dev/" target="_blank" class="btn-outline">Start with LangChain4j</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">JAVA → AGENTIC AI ROADMAP</div>
+  <p>A complete 4-month guide for Java backend developers to transition into AI-powered engineering roles.</p>
+  <div class="footer-links">
+    <a href="https://docs.langchain4j.dev/" target="_blank">LangChain4j</a>
+    <a href="https://docs.spring.io/spring-ai/reference/" target="_blank">Spring AI</a>
+    <a href="https://modelcontextprotocol.io/" target="_blank">MCP Protocol</a>
+    <a href="https://www.deeplearning.ai/" target="_blank">DeepLearning.AI</a>
+    <a href="https://langfuse.com/" target="_blank">Langfuse</a>
+    <a href="https://platform.openai.com/docs" target="_blank">OpenAI Docs</a>
+    <a href="https://docs.anthropic.com/" target="_blank">Anthropic Docs</a>
+  </div>
+  <p style="margin-top:28px;font-size:11px;color:var(--text3)">Built with ❤️ for the Java developer community · Share freely</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach(el => observer.observe(el));
+
+  // Nav active state
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const top = section.offsetTop - 100;
+      if (window.scrollY >= top) current = section.getAttribute('id');
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'var(--teal)' : 'var(--text2)';
+    });
+  });
+</script>
+</body>
+</html>
