@@ -435,6 +435,88 @@
   }
   .career-desc { font-size: 12px; color: var(--text3); }
 
+  /* ── INSTAGRAM / CREATOR ────────────────────── */
+  .insta-pill {
+    display: inline-flex; align-items: center; gap: 9px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 30px; padding: 7px 16px 7px 8px;
+    text-decoration: none; color: var(--text);
+    font-size: 13px; font-weight: 500;
+    transition: all 0.25s;
+    margin-bottom: 28px;
+  }
+  .insta-pill:hover {
+    background: rgba(225,48,108,0.12);
+    border-color: rgba(225,48,108,0.4);
+    color: #f472b6;
+    transform: translateY(-2px);
+  }
+  .insta-avatar {
+    width: 30px; height: 30px; border-radius: 50%;
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+
+  .creator-section {
+    padding: 90px 5%;
+    text-align: center;
+  }
+  .creator-card {
+    max-width: 560px; margin: 0 auto;
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 24px; padding: 48px 40px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .creator-card:hover { border-color: rgba(225,48,108,0.35); }
+  .creator-card::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at top, rgba(225,48,108,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .creator-ig-icon {
+    width: 64px; height: 64px; border-radius: 18px; margin: 0 auto 20px;
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px;
+  }
+  .creator-handle {
+    font-family: var(--font-head);
+    font-size: 1.5rem; font-weight: 900;
+    color: #f472b6; margin-bottom: 10px;
+    letter-spacing: 0.01em;
+  }
+  .creator-bio {
+    font-size: 15px; color: var(--text2);
+    line-height: 1.7; margin-bottom: 30px;
+    max-width: 400px; margin-left: auto; margin-right: auto;
+  }
+  .creator-stats {
+    display: flex; justify-content: center; gap: 36px; margin-bottom: 30px;
+  }
+  .creator-stat-num {
+    font-family: var(--font-head); font-size: 1.3rem; font-weight: 900;
+    color: var(--text);
+  }
+  .creator-stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; text-transform: uppercase; letter-spacing: 0.08em; }
+  .btn-insta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(135deg, #f09433, #dc2743, #bc1888);
+    color: #fff; padding: 13px 30px; border-radius: 10px;
+    font-size: 14px; font-weight: 700; text-decoration: none;
+    font-family: var(--font-head); letter-spacing: 0.04em;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 30px rgba(220,39,67,0.25);
+  }
+  .btn-insta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 50px rgba(220,39,67,0.4);
+  }
+
   /* ── FOOTER ─────────────────────────────────── */
   footer {
     background: var(--bg2); border-top: 1px solid var(--border);
@@ -492,6 +574,7 @@
     <a href="#month3">Month 3</a>
     <a href="#month4">Month 4</a>
     <a href="#stack">Stack</a>
+    <a href="https://www.instagram.com/dev.unlocked_/" target="_blank" style="color:#f472b6">📸 @dev.unlocked_</a>
   </div>
   <a href="#month1" class="nav-badge">START →</a>
 </nav>
@@ -501,6 +584,13 @@
   <div class="hero-grid"></div>
   <div class="hero-glow"></div>
   <div class="hero-glow2"></div>
+
+  <a href="https://www.instagram.com/dev.unlocked_/" target="_blank" class="insta-pill">
+    <span class="insta-avatar">📸</span>
+    <span style="color:var(--text3);font-size:12px">by</span>
+    <span style="font-weight:700;color:#f472b6">@dev.unlocked_</span>
+    <span style="font-size:11px;color:var(--text3);background:rgba(225,48,108,0.1);padding:2px 8px;border-radius:20px;border:1px solid rgba(225,48,108,0.2)">Tech Content ↗</span>
+  </a>
 
   <div class="hero-eyebrow">
     <span class="hero-eyebrow-dot"></span>
@@ -1409,11 +1499,46 @@
   </div>
 </section>
 
+<!-- CREATOR / INSTAGRAM SECTION -->
+<div class="divider"></div>
+<section class="creator-section" id="creator">
+  <div class="creator-card reveal">
+    <div class="creator-ig-icon">📸</div>
+    <div class="creator-handle">@dev.unlocked_</div>
+    <p class="creator-bio">
+      I create tech content for developers — breaking down complex topics like Agentic AI, Spring Boot, system design, and career growth into content you can actually use.
+      This roadmap is one piece of what I share every week on Instagram.
+    </p>
+    <div class="creator-stats">
+      <div>
+        <div class="creator-stat-num">Weekly</div>
+        <div class="creator-stat-label">Tech Posts</div>
+      </div>
+      <div>
+        <div class="creator-stat-num">Java + AI</div>
+        <div class="creator-stat-label">Core Focus</div>
+      </div>
+      <div>
+        <div class="creator-stat-num">Free</div>
+        <div class="creator-stat-label">Always</div>
+      </div>
+    </div>
+    <a href="https://www.instagram.com/dev.unlocked_/" target="_blank" class="btn-insta">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      Follow @dev.unlocked_ on Instagram
+    </a>
+    <p style="margin-top:18px;font-size:12px;color:var(--text3)">
+      Like this roadmap? Share it with a fellow Java dev who needs it 🚀
+    </p>
+  </div>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-logo">JAVA → AGENTIC AI ROADMAP</div>
   <p>A complete 4-month guide for Java backend developers to transition into AI-powered engineering roles.</p>
   <div class="footer-links">
+    <a href="https://www.instagram.com/dev.unlocked_/" target="_blank" style="color:#f472b6;font-weight:600">📸 @dev.unlocked_</a>
     <a href="https://docs.langchain4j.dev/" target="_blank">LangChain4j</a>
     <a href="https://docs.spring.io/spring-ai/reference/" target="_blank">Spring AI</a>
     <a href="https://modelcontextprotocol.io/" target="_blank">MCP Protocol</a>
@@ -1422,7 +1547,7 @@
     <a href="https://platform.openai.com/docs" target="_blank">OpenAI Docs</a>
     <a href="https://docs.anthropic.com/" target="_blank">Anthropic Docs</a>
   </div>
-  <p style="margin-top:28px;font-size:11px;color:var(--text3)">Built with ❤️ for the Java developer community · Share freely</p>
+  <p style="margin-top:28px;font-size:11px;color:var(--text3)">Created by <a href="https://www.instagram.com/dev.unlocked_/" target="_blank" style="color:#f472b6;text-decoration:none">@dev.unlocked_</a> · Built with ❤️ for the Java developer community · Share freely</p>
 </footer>
 
 <script>
